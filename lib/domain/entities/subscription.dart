@@ -1,7 +1,4 @@
-enum SubscriptionType {
-  month,
-  year,
-}
+enum SubscriptionType { month, year }
 
 class Subscription {
   final SubscriptionType type;

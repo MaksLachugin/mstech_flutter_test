@@ -12,6 +12,8 @@ class MainScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final subscriptionBloc = context.read<SubscriptionBloc>();
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Главная'),
@@ -29,7 +31,7 @@ class MainScreen extends StatelessWidget {
           if (state is SubscriptionLoaded) {
             return RefreshIndicator(
               onRefresh: () async {
-                context.read<SubscriptionBloc>().add(const LoadSubscriptionStatus());
+                subscriptionBloc.add(const LoadSubscriptionStatus());
               },
               child: SingleChildScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
@@ -50,9 +52,9 @@ class MainScreen extends StatelessWidget {
                             ),
                           );
                           if (result == true) {
-                            context.read<SubscriptionBloc>().add(
-                                  const LoadSubscriptionStatus(),
-                                );
+                            subscriptionBloc.add(
+                              const LoadSubscriptionStatus(),
+                            );
                           }
                         },
                       ),
@@ -63,8 +65,8 @@ class MainScreen extends StatelessWidget {
                       child: Text(
                         'Контент',
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -95,19 +97,13 @@ class MainScreen extends StatelessWidget {
               ),
             );
           } else if (state is SubscriptionInitial) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+            return const Center(child: CircularProgressIndicator());
           } else {
             return Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(
-                    Icons.error_outline,
-                    size: 64,
-                    color: Colors.red,
-                  ),
+                  const Icon(Icons.error_outline, size: 64, color: Colors.red),
                   const SizedBox(height: 16),
                   Text(
                     'Ошибка загрузки',
@@ -117,17 +113,15 @@ class MainScreen extends StatelessWidget {
                   if (state is SubscriptionError)
                     Text(
                       state.message,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: Colors.grey,
-                          ),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodyMedium?.copyWith(color: Colors.grey),
                       textAlign: TextAlign.center,
                     ),
                   const SizedBox(height: 24),
                   ElevatedButton(
                     onPressed: () {
-                      context.read<SubscriptionBloc>().add(
-                            const LoadSubscriptionStatus(),
-                          );
+                      subscriptionBloc.add(const LoadSubscriptionStatus());
                     },
                     child: const Text('Повторить'),
                   ),
@@ -154,29 +148,19 @@ class MainScreen extends StatelessWidget {
           width: 48,
           height: 48,
           decoration: BoxDecoration(
-            color: color.withOpacity(0.1),
+            color: color.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Icon(
-            icon,
-            color: color,
-          ),
+          child: Icon(icon, color: color),
         ),
-        title: Text(
-          title,
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-          ),
-        ),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
         subtitle: Text(description),
         trailing: const Icon(Icons.chevron_right),
         onTap: () {
           // Можно добавить навигацию к деталям контента
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('Открыть $title'),
-            ),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text('Открыть $title')));
         },
       ),
     );

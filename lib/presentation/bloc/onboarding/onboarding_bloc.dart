@@ -1,12 +1,13 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../domain/repositories/subscription_repository.dart';
+import '../../../domain/usecases/set_onboarding_seen.dart';
 import 'onboarding_event.dart';
 import 'onboarding_state.dart';
 
 class OnboardingBloc extends Bloc<OnboardingEvent, OnboardingState> {
-  final SubscriptionRepository repository;
+  final SetOnboardingSeen setOnboardingSeen;
 
-  OnboardingBloc({required this.repository}) : super(const OnboardingInitial()) {
+  OnboardingBloc({required this.setOnboardingSeen})
+    : super(const OnboardingInitial()) {
     on<OnboardingStarted>(_onOnboardingStarted);
     on<OnboardingCompleted>(_onOnboardingCompleted);
   }
@@ -22,7 +23,7 @@ class OnboardingBloc extends Bloc<OnboardingEvent, OnboardingState> {
     OnboardingCompleted event,
     Emitter<OnboardingState> emit,
   ) async {
-    await repository.setOnboardingSeen();
+    await setOnboardingSeen();
     emit(const OnboardingCompletedState());
   }
 }

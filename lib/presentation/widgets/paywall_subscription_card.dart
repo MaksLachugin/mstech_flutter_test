@@ -19,20 +19,20 @@ class PaywallSubscriptionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final primaryColor = Theme.of(context).primaryColor;
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 8),
         decoration: BoxDecoration(
           border: Border.all(
-            color: isSelected
-                ? Theme.of(context).primaryColor
-                : Colors.grey.shade300,
+            color: isSelected ? primaryColor : Colors.grey.shade300,
             width: isSelected ? 2 : 1,
           ),
           borderRadius: BorderRadius.circular(12),
           color: isSelected
-              ? Theme.of(context).primaryColor.withOpacity(0.1)
+              ? primaryColor.withValues(alpha: 0.1)
               : Colors.white,
         ),
         padding: const EdgeInsets.all(16),
@@ -50,9 +50,7 @@ class PaywallSubscriptionCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: isSelected
-                              ? Theme.of(context).primaryColor
-                              : Colors.black,
+                          color: isSelected ? primaryColor : Colors.black,
                         ),
                       ),
                       if (discount != null) ...[
@@ -81,10 +79,7 @@ class PaywallSubscriptionCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     price,
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.grey.shade700,
-                    ),
+                    style: TextStyle(fontSize: 16, color: Colors.grey.shade700),
                   ),
                 ],
               ),
@@ -95,21 +90,13 @@ class PaywallSubscriptionCard extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: isSelected
-                      ? Theme.of(context).primaryColor
-                      : Colors.grey.shade400,
+                  color: isSelected ? primaryColor : Colors.grey.shade400,
                   width: 2,
                 ),
-                color: isSelected
-                    ? Theme.of(context).primaryColor
-                    : Colors.transparent,
+                color: isSelected ? primaryColor : Colors.transparent,
               ),
               child: isSelected
-                  ? const Icon(
-                      Icons.check,
-                      size: 16,
-                      color: Colors.white,
-                    )
+                  ? const Icon(Icons.check, size: 16, color: Colors.white)
                   : null,
             ),
           ],

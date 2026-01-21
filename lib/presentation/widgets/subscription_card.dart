@@ -4,10 +4,7 @@ import '../../../domain/entities/subscription.dart';
 class SubscriptionCard extends StatelessWidget {
   final Subscription subscription;
 
-  const SubscriptionCard({
-    super.key,
-    required this.subscription,
-  });
+  const SubscriptionCard({super.key, required this.subscription});
 
   @override
   Widget build(BuildContext context) {
@@ -23,9 +20,9 @@ class SubscriptionCard extends StatelessWidget {
               children: [
                 Text(
                   'Статус подписки',
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
                 ),
                 Container(
                   padding: const EdgeInsets.symmetric(
@@ -60,9 +57,9 @@ class SubscriptionCard extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 'Действует до: ${_formatDate(subscription.expiryDate!)}',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Colors.grey.shade600,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(color: Colors.grey.shade600),
               ),
             ],
           ],

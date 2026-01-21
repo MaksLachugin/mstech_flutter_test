@@ -1,15 +1,27 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../domain/repositories/subscription_repository.dart';
+import '../../../domain/usecases/get_subscription_status.dart';
+import '../../../domain/usecases/purchase_subscription.dart';
+import '../../../domain/usecases/has_seen_onboarding.dart';
+import '../../../domain/usecases/get_available_subscriptions.dart';
 import 'subscription_event.dart';
 import 'subscription_state.dart';
 
 class SubscriptionBloc extends Bloc<SubscriptionEvent, SubscriptionState> {
-  final SubscriptionRepository repository;
+  final GetSubscriptionStatus getSubscriptionStatus;
+  final PurchaseSubscription purchaseSubscription;
+  final HasSeenOnboarding hasSeenOnboarding;
+  final GetAvailableSubscriptions getAvailableSubscriptions;
 
-  SubscriptionBloc({required this.repository}) : super(const SubscriptionInitial()) {
+  SubscriptionBloc({
+    required this.getSubscriptionStatus,
+    required this.purchaseSubscription,
+    required this.hasSeenOnboarding,
+    required this.getAvailableSubscriptions,
+  }) : super(const SubscriptionInitial()) {
     on<LoadSubscriptionStatus>(_onLoadSubscriptionStatus);
-    on<PurchaseSubscription>(_onPurchaseSubscription);
+    on<PurchaseSubscriptionEvent>(_onPurchaseSubscription);
     on<CheckOnboardingStatus>(_onCheckOnboardingStatus);
+    on<LoadAvailableSubscriptions>(_onLoadAvailableSubscriptions);
   }
 
   Future<void> _onLoadSubscriptionStatus(
@@ -17,26 +29,28 @@ class SubscriptionBloc extends Bloc<SubscriptionEvent, SubscriptionState> {
     Emitter<SubscriptionState> emit,
   ) async {
     try {
-      final subscription = await repository.getSubscriptionStatus();
-      final hasSeenOnboarding = await repository.hasSeenOnboarding();
-      emit(SubscriptionLoaded(
-        subscription: subscription,
-        hasSeenOnboarding: hasSeenOnboarding,
-      ));
+      final subscription = await getSubscriptionStatus();
+      final hasSeenOnboardingResult = await hasSeenOnboarding();
+      emit(
+        SubscriptionLoaded(
+          subscription: subscription,
+          hasSeenOnboarding: hasSeenOnboardingResult,
+        ),
+      );
     } catch (e) {
       emit(SubscriptionError(e.toString()));
     }
   }
 
   Future<void> _onPurchaseSubscription(
-    PurchaseSubscription event,
+    PurchaseSubscriptionEvent event,
     Emitter<SubscriptionState> emit,
   ) async {
     emit(const SubscriptionPurchasing());
     try {
-      final success = await repository.purchaseSubscription(event.type);
+      final success = await purchaseSubscription(event.type);
       if (success) {
-        final subscription = await repository.getSubscriptionStatus();
+        final subscription = await getSubscriptionStatus();
         emit(SubscriptionPurchased(subscription));
       } else {
         emit(const SubscriptionError('Не удалось приобрести подписку'));
@@ -51,12 +65,42 @@ class SubscriptionBloc extends Bloc<SubscriptionEvent, SubscriptionState> {
     Emitter<SubscriptionState> emit,
   ) async {
     try {
-      final hasSeenOnboarding = await repository.hasSeenOnboarding();
-      final subscription = await repository.getSubscriptionStatus();
-      emit(SubscriptionLoaded(
-        subscription: subscription,
-        hasSeenOnboarding: hasSeenOnboarding,
-      ));
+      final hasSeenOnboardingResult = await hasSeenOnboarding();
+      final subscription = await getSubscriptionStatus();
+      emit(
+        SubscriptionLoaded(
+          subscription: subscription,
+          hasSeenOnboarding: hasSeenOnboardingResult,
+        ),
+      );
+    } catch (e) {
+      emit(SubscriptionError(e.toString()));
+    }
+  }
+
+  Future<void> _onLoadAvailableSubscriptions(
+    LoadAvailableSubscriptions event,
+    Emitter<SubscriptionState> emit,
+  ) async {
+    try {
+      final subscriptions = await getAvailableSubscriptions();
+      if (state is SubscriptionLoaded) {
+        emit(
+          (state as SubscriptionLoaded).copyWith(
+            availableSubscriptions: subscriptions,
+          ),
+        );
+      } else {
+        final subscription = await getSubscriptionStatus();
+        final hasSeenOnboardingResult = await hasSeenOnboarding();
+        emit(
+          SubscriptionLoaded(
+            subscription: subscription,
+            hasSeenOnboarding: hasSeenOnboardingResult,
+            availableSubscriptions: subscriptions,
+          ),
+        );
+      }
     } catch (e) {
       emit(SubscriptionError(e.toString()));
     }

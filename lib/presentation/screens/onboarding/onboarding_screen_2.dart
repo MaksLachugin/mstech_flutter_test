@@ -4,10 +4,7 @@ import '../../widgets/custom_button.dart';
 class OnboardingScreen2 extends StatelessWidget {
   final VoidCallback onContinue;
 
-  const OnboardingScreen2({
-    super.key,
-    required this.onContinue,
-  });
+  const OnboardingScreen2({super.key, required this.onContinue});
 
   @override
   Widget build(BuildContext context) {
@@ -28,29 +25,38 @@ class OnboardingScreen2 extends StatelessWidget {
               Text(
                 'Премиум функции',
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                  fontWeight: FontWeight.bold,
+                ),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 16),
               Text(
                 'Подпишитесь, чтобы получить доступ ко всем премиум функциям и улучшить свой опыт использования приложения.',
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      color: Colors.grey.shade700,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyLarge?.copyWith(color: Colors.grey.shade700),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 24),
-              _buildFeature(context, Icons.check_circle, 'Неограниченный доступ'),
-              const SizedBox(height: 12),
-              _buildFeature(context, Icons.check_circle, 'Приоритетная поддержка'),
-              const SizedBox(height: 12),
-              _buildFeature(context, Icons.check_circle, 'Эксклюзивный контент'),
-              const Spacer(),
-              CustomButton(
-                text: 'Продолжить',
-                onPressed: onContinue,
+              _buildFeature(
+                context,
+                Icons.check_circle,
+                'Неограниченный доступ',
               ),
+              const SizedBox(height: 12),
+              _buildFeature(
+                context,
+                Icons.check_circle,
+                'Приоритетная поддержка',
+              ),
+              const SizedBox(height: 12),
+              _buildFeature(
+                context,
+                Icons.check_circle,
+                'Эксклюзивный контент',
+              ),
+              const Spacer(),
+              CustomButton(text: 'Продолжить', onPressed: onContinue),
               const SizedBox(height: 16),
             ],
           ),
@@ -62,15 +68,9 @@ class OnboardingScreen2 extends StatelessWidget {
   Widget _buildFeature(BuildContext context, IconData icon, String text) {
     return Row(
       children: [
-        Icon(
-          icon,
-          color: Theme.of(context).primaryColor,
-        ),
+        Icon(icon, color: Theme.of(context).primaryColor),
         const SizedBox(width: 12),
-        Text(
-          text,
-          style: Theme.of(context).textTheme.bodyLarge,
-        ),
+        Text(text, style: Theme.of(context).textTheme.bodyLarge),
       ],
     );
   }

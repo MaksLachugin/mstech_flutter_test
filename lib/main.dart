@@ -3,6 +3,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'data/datasources/billing_mock_datasource.dart';
 import 'data/datasources/subscription_local_datasource.dart';
 import 'data/repositories/subscription_repository_impl.dart';
+import 'domain/usecases/get_subscription_status.dart';
+import 'domain/usecases/purchase_subscription.dart';
+import 'domain/usecases/has_seen_onboarding.dart';
+import 'domain/usecases/set_onboarding_seen.dart';
+import 'domain/usecases/get_available_subscriptions.dart';
 import 'presentation/bloc/onboarding/onboarding_bloc.dart';
 import 'presentation/bloc/onboarding/onboarding_event.dart';
 import 'presentation/bloc/subscription/subscription_bloc.dart';
@@ -30,15 +35,28 @@ class MyApp extends StatelessWidget {
       billingDatasource: billingDatasource,
     );
 
+    // Создание use cases
+    final getSubscriptionStatus = GetSubscriptionStatus(repository);
+    final purchaseSubscription = PurchaseSubscription(repository);
+    final hasSeenOnboarding = HasSeenOnboarding(repository);
+    final setOnboardingSeen = SetOnboardingSeen(repository);
+    final getAvailableSubscriptions = GetAvailableSubscriptions(
+      billingDatasource,
+    );
+
     return MultiBlocProvider(
       providers: [
         BlocProvider(
-          create: (context) =>
-              SubscriptionBloc(repository: repository)
-                ..add(const LoadSubscriptionStatus()),
+          create: (context) => SubscriptionBloc(
+            getSubscriptionStatus: getSubscriptionStatus,
+            purchaseSubscription: purchaseSubscription,
+            hasSeenOnboarding: hasSeenOnboarding,
+            getAvailableSubscriptions: getAvailableSubscriptions,
+          )..add(const LoadSubscriptionStatus()),
         ),
         BlocProvider(
-          create: (context) => OnboardingBloc(repository: repository),
+          create: (context) =>
+              OnboardingBloc(setOnboardingSeen: setOnboardingSeen),
         ),
       ],
       child: MaterialApp(

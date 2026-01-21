@@ -16,7 +16,9 @@ class SubscriptionLocalDatasource {
     final prefs = await SharedPreferences.getInstance();
     final typeString = prefs.getString(_keySubscriptionType);
     if (typeString == null) return null;
-    return typeString == 'month' ? SubscriptionType.month : SubscriptionType.year;
+    return typeString == 'month'
+        ? SubscriptionType.month
+        : SubscriptionType.year;
   }
 
   Future<DateTime?> getSubscriptionExpiry() async {
@@ -31,7 +33,10 @@ class SubscriptionLocalDatasource {
     await prefs.setBool(_keyHasSubscription, subscription.isActive);
     await prefs.setString(_keySubscriptionType, subscription.type.name);
     if (subscription.expiryDate != null) {
-      await prefs.setString(_keySubscriptionExpiry, subscription.expiryDate!.toIso8601String());
+      await prefs.setString(
+        _keySubscriptionExpiry,
+        subscription.expiryDate!.toIso8601String(),
+      );
     }
   }
 

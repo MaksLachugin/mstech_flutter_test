@@ -12,10 +12,10 @@ class LoadSubscriptionStatus extends SubscriptionEvent {
   const LoadSubscriptionStatus();
 }
 
-class PurchaseSubscription extends SubscriptionEvent {
+class PurchaseSubscriptionEvent extends SubscriptionEvent {
   final SubscriptionType type;
 
-  const PurchaseSubscription(this.type);
+  const PurchaseSubscriptionEvent(this.type);
 
   @override
   List<Object?> get props => [type];
@@ -23,4 +23,8 @@ class PurchaseSubscription extends SubscriptionEvent {
 
 class CheckOnboardingStatus extends SubscriptionEvent {
   const CheckOnboardingStatus();
+}
+
+class LoadAvailableSubscriptions extends SubscriptionEvent {
+  const LoadAvailableSubscriptions();
 }

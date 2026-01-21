@@ -4,10 +4,7 @@ import '../../widgets/custom_button.dart';
 class OnboardingScreen1 extends StatelessWidget {
   final VoidCallback onContinue;
 
-  const OnboardingScreen1({
-    super.key,
-    required this.onContinue,
-  });
+  const OnboardingScreen1({super.key, required this.onContinue});
 
   @override
   Widget build(BuildContext context) {
@@ -28,23 +25,20 @@ class OnboardingScreen1 extends StatelessWidget {
               Text(
                 'Добро пожаловать!',
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                  fontWeight: FontWeight.bold,
+                ),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 16),
               Text(
                 'Мы рады видеть вас в нашем приложении. Здесь вы найдете множество полезных функций и возможностей.',
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      color: Colors.grey.shade700,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyLarge?.copyWith(color: Colors.grey.shade700),
                 textAlign: TextAlign.center,
               ),
               const Spacer(),
-              CustomButton(
-                text: 'Продолжить',
-                onPressed: onContinue,
-              ),
+              CustomButton(text: 'Продолжить', onPressed: onContinue),
               const SizedBox(height: 16),
             ],
           ),
