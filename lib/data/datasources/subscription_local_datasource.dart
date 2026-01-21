@@ -40,6 +40,13 @@ class SubscriptionLocalDatasource {
     }
   }
 
+  Future<void> deleteSubscription() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_keyHasSubscription);
+    await prefs.remove(_keySubscriptionType);
+    await prefs.remove(_keySubscriptionExpiry);
+  }
+
   Future<bool> hasSeenOnboarding() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getBool(_keyOnboardingSeen) ?? false;
@@ -48,5 +55,10 @@ class SubscriptionLocalDatasource {
   Future<void> setOnboardingSeen() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_keyOnboardingSeen, true);
+  }
+
+  Future<void> resetOnboardingSeen() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_keyOnboardingSeen);
   }
 }

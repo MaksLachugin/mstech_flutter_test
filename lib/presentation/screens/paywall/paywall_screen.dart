@@ -17,6 +17,7 @@ class PaywallScreen extends StatefulWidget {
 
 class _PaywallScreenState extends State<PaywallScreen> {
   SubscriptionType? _selectedType;
+  SubscriptionState? _previousState;
 
   @override
   void initState() {
@@ -35,7 +36,11 @@ class _PaywallScreenState extends State<PaywallScreen> {
       appBar: AppBar(title: const Text('Выберите подписку')),
       body: BlocListener<SubscriptionBloc, SubscriptionState>(
         listener: (context, state) {
-          if (state is SubscriptionPurchased) {
+          // Проверяем, что покупка только что завершилась
+          // (предыдущее состояние было SubscriptionPurchasing)
+          if (state is SubscriptionLoaded &&
+              state.subscription.isActive &&
+              _previousState is SubscriptionPurchasing) {
             // Если можем вернуться назад (открыто из MainScreen), просто возвращаемся
             // Иначе (открыто из AppNavigator) - навигируем к MainScreen
             if (Navigator.of(context).canPop()) {
@@ -60,6 +65,8 @@ class _PaywallScreenState extends State<PaywallScreen> {
               ),
             );
           }
+          // Сохраняем текущее состояние для следующей проверки
+          _previousState = state;
         },
         child: BlocBuilder<SubscriptionBloc, SubscriptionState>(
           builder: (context, state) {
@@ -135,6 +142,9 @@ class _PaywallScreenState extends State<PaywallScreen> {
                     const SizedBox(height: 16),
                     TextButton(
                       onPressed: () {
+                        // Удаляем подписку и сбрасываем статус онбординга
+                        subscriptionBloc.add(const DeleteSubscriptionEvent());
+                        subscriptionBloc.add(const ResetOnboardingSeenEvent());
                         // Навигируем к MainScreen
                         Navigator.of(context).pushAndRemoveUntil(
                           MaterialPageRoute(

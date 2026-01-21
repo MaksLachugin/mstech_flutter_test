@@ -28,3 +28,11 @@ class CheckOnboardingStatus extends SubscriptionEvent {
 class LoadAvailableSubscriptions extends SubscriptionEvent {
   const LoadAvailableSubscriptions();
 }
+
+class DeleteSubscriptionEvent extends SubscriptionEvent {
+  const DeleteSubscriptionEvent();
+}
+
+class ResetOnboardingSeenEvent extends SubscriptionEvent {
+  const ResetOnboardingSeenEvent();
+}

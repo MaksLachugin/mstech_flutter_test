@@ -54,6 +54,11 @@ class SubscriptionRepositoryImpl implements SubscriptionRepository {
   }
 
   @override
+  Future<void> deleteSubscription() async {
+    await localDatasource.deleteSubscription();
+  }
+
+  @override
   Future<bool> hasSeenOnboarding() async {
     return await localDatasource.hasSeenOnboarding();
   }
@@ -61,5 +66,10 @@ class SubscriptionRepositoryImpl implements SubscriptionRepository {
   @override
   Future<void> setOnboardingSeen() async {
     await localDatasource.setOnboardingSeen();
+  }
+
+  @override
+  Future<void> resetOnboardingSeen() async {
+    await localDatasource.resetOnboardingSeen();
   }
 }

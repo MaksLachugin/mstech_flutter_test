@@ -8,6 +8,8 @@ import 'domain/usecases/purchase_subscription.dart';
 import 'domain/usecases/has_seen_onboarding.dart';
 import 'domain/usecases/set_onboarding_seen.dart';
 import 'domain/usecases/get_available_subscriptions.dart';
+import 'domain/usecases/delete_subscription.dart';
+import 'domain/usecases/reset_onboarding_seen.dart';
 import 'presentation/bloc/onboarding/onboarding_bloc.dart';
 import 'presentation/bloc/onboarding/onboarding_event.dart';
 import 'presentation/bloc/subscription/subscription_bloc.dart';
@@ -43,6 +45,8 @@ class MyApp extends StatelessWidget {
     final getAvailableSubscriptions = GetAvailableSubscriptions(
       billingDatasource,
     );
+    final deleteSubscription = DeleteSubscription(repository);
+    final resetOnboardingSeen = ResetOnboardingSeen(repository);
 
     return MultiBlocProvider(
       providers: [
@@ -52,6 +56,8 @@ class MyApp extends StatelessWidget {
             purchaseSubscription: purchaseSubscription,
             hasSeenOnboarding: hasSeenOnboarding,
             getAvailableSubscriptions: getAvailableSubscriptions,
+            deleteSubscription: deleteSubscription,
+            resetOnboardingSeen: resetOnboardingSeen,
           )..add(const LoadSubscriptionStatus()),
         ),
         BlocProvider(
